@@ -1,0 +1,6 @@
+{
+  "name": "Tic Tac Toe",
+  "description": "A premium AAA-quality Tic Tac Toe web game featuring an immersive fantasy forest animated environment, perfect Minimax AI, levels, match history, and achievements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

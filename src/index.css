@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:ital,wght@0,900;1,900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Montserrat", sans-serif;
+}
+
+/* Custom Game Utility Keyframe Animations */
+
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes border-pulse {
+  0%, 100% {
+    border-color: rgba(239, 68, 68, 0.45);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.15);
+  }
+  50% {
+    border-color: rgba(239, 68, 68, 0.9);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-3px, -2px) rotate(-1deg); }
+  20% { transform: translate(2px, 3px) rotate(1deg); }
+  30% { transform: translate(-3px, 1px) rotate(-1deg); }
+  40% { transform: translate(2px, -1px) rotate(1deg); }
+  50% { transform: translate(-2px, 2px) rotate(0deg); }
+  60% { transform: translate(3px, 1px) rotate(1deg); }
+  70% { transform: translate(-1px, -2px) rotate(-1deg); }
+  80% { transform: translate(2px, 2px) rotate(1deg); }
+  90% { transform: translate(-1px, 2px) rotate(0deg); }
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Class Bindings & Vibrant Palette Themes */
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-border-pulse {
+  animation: border-pulse 2s infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Piece Drawings Stroke Animations */
+.animate-draw-line-1 {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawStroke 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-draw-line-2 {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawStroke 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards;
+}
+
+.animate-draw-circle {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawStroke 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Hide default browser scrollbars inside bento rails */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.45);
+}
+
+/* Vibrant Glass Panel Design Styling */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Board Tile high-fidelity design specifications */
+.board-tile {
+  aspect-ratio: 1/1;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 2px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.05), 0 10px 20px rgba(0, 0, 0, 0.2) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease !important;
+}
+
+.board-tile:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-4px) scale(1.02) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Perfect Montserrat piece colors and neon shadows */
+.piece-x {
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 900 !important;
+  color: #00d2ff !important;
+  text-shadow: 0 0 20px rgba(0, 210, 255, 0.6), 0 0 40px rgba(0, 210, 255, 0.3) !important;
+}
+
+.piece-o {
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 900 !important;
+  color: #ff9d00 !important;
+  text-shadow: 0 0 20px rgba(255, 157, 0, 0.6), 0 0 40px rgba(255, 157, 0, 0.3) !important;
+}
+
+/* General Display Text */
+.display-text {
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 900 !important;
+}
+
+/* Absolute Floating Background Particle */
+.vibrant-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  filter: blur(1px);
+  opacity: 0.3;
+  box-shadow: 0 0 10px white;
+}
+
+/* Fire flicker styling */
+@keyframes fire-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    filter: drop-shadow(0 0 3px #f97316) drop-shadow(0 0 8px #ef4444);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1) rotate(2deg);
+    filter: drop-shadow(0 0 6px #f97316) drop-shadow(0 0 14px #fbbf24);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1.03) rotate(1deg);
+    opacity: 0.95;
+  }
+  75% {
+    transform: scale(0.97) rotate(-2deg);
+    opacity: 0.85;
+  }
+}
+
+.animate-fire-flicker {
+  animation: fire-flicker 0.4s ease-in-out infinite;
+}
+
+/* Tooltip popping transition */
+@keyframes tooltip-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-tooltip-pop {
+  animation: tooltip-pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+}
+
+/* Circular glowing ring breathing glow */
+@keyframes circle-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(249, 115, 22, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.75)) drop-shadow(0 0 10px rgba(239, 68, 68, 0.45));
+  }
+}
+
+.animate-circle-glow {
+  animation: circle-glow 2.5s ease-in-out infinite;
+}
+
+/* Board breathing float animation */
+@keyframes board-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-board-float {
+  animation: board-float 5.5s ease-in-out infinite;
+}
+
+/* Golden glowing cells pulse */
+@keyframes gold-pulse {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.4), inset 0 0 8px rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.55);
+    background-color: rgba(245, 158, 11, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.9), inset 0 0 16px rgba(245, 158, 11, 0.455);
+    border-color: rgba(245, 158, 11, 1);
+    background-color: rgba(245, 158, 11, 0.18);
+  }
+}
+
+.animate-gold-pulse {
+  animation: gold-pulse 1.8s ease-in-out infinite;
+}
+
+/* Sweeping line draw animation */
+@keyframes win-line-draw {
+  0% {
+    stroke-dasharray: 0 150;
+    stroke-dashoffset: 150;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 150 150;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-win-line-draw {
+  animation: win-line-draw 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Premium micro-interactions: card tilting & button enhancements */
+button, .clickable-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Buttons gently lift, glow, and shrink slightly on active click */
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.25), 0 0 12px rgba(16, 185, 129, 0.1);
+  filter: brightness(1.08);
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Subtle Card perspective tilt on hover */
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+}
+
+.tilt-card:hover {
+  transform: translateY(-4px) rotateX(1.5deg) rotateY(-1.5deg);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(163, 230, 53, 0.05);
+}
+
+/* Subtle click ripple mock */
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-btn::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+  background-repeat: no-repeat;
+  background-position: 50%;
+  transform: scale(10);
+  opacity: 0;
+  transition: transform .5s, opacity 1s;
+}
+
+.ripple-btn:active::after {
+  transform: scale(0);
+  opacity: .3;
+  transition: 0s;
+}
+
